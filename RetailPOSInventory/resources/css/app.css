@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+/* SuperRetail: FlyonUI built-in Light + Black only (exact theme tokens) */
+@plugin "flyonui" {
+    themes:
+        light --default,
+        black --prefersdark;
+}
+
+@import "flyonui/variants.css";
+@source '../../node_modules/flyonui/flyonui.js';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.tsx';
+
+@theme {
+    --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+    --color-enterprise-border: oklch(52% 0.028 256.802);
+    --color-brand-50: #f7f5ff;
+    --color-brand-100: #ebe8ff;
+    --color-brand-200: #dcd6fe;
+    --color-brand-500: #705cfc;
+    --color-brand-600: #5d48e8;
+    --color-brand-700: #5d48e8;
+    --color-brand-800: #3f3299;
+    --color-brand-900: #1a1333;
+}
+
+/*
+|--------------------------------------------------------------------------
+| SuperRetail Enterprise — #705cfc + pure white
+|--------------------------------------------------------------------------
+*/
+
+@layer base {
+    :root {
+        --brand: #705cfc;
+        --brand-hover: #5d48e8;
+        --brand-soft: rgba(112, 92, 252, 0.1);
+        --brand-border: rgba(112, 92, 252, 0.18);
+        --scrollbar-size: 8px;
+        --scrollbar-track: #ffffff;
+        --scrollbar-thumb: rgba(112, 92, 252, 0.35);
+        --scrollbar-thumb-hover: #705cfc;
+    }
+
+    html {
+        @apply scroll-smooth;
+        scrollbar-gutter: stable;
+    }
+
+    body {
+        @apply min-h-screen bg-base-100 font-sans text-base-content antialiased;
+    }
+
+    html,
+    body {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+        width: var(--scrollbar-size);
+        height: var(--scrollbar-size);
+    }
+
+    html::-webkit-scrollbar-track,
+    body::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+    }
+
+    html::-webkit-scrollbar-thumb,
+    body::-webkit-scrollbar-thumb {
+        background-color: var(--scrollbar-thumb);
+        border-radius: 9999px;
+        border: 2px solid var(--scrollbar-track);
+    }
+
+    html::-webkit-scrollbar-thumb:hover,
+    body::-webkit-scrollbar-thumb:hover {
+        background-color: var(--scrollbar-thumb-hover);
+    }
+
+    ::selection {
+        background-color: var(--brand);
+        color: #ffffff;
+    }
+
+    :root,
+    [data-theme="light"] {
+        --enterprise-chrome-border: oklch(0.8975 0 0);
+        --color-enterprise-border: oklch(0.8975 0 0);
+    }
+
+    [data-theme="black"] {
+        --enterprise-chrome-border: oklch(37.3% 0.034 259.733);
+        --color-enterprise-border: oklch(37.3% 0.034 259.733);
+    }
+}
+
+@layer components {
+    .enterprise-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    .enterprise-scrollbar::-webkit-scrollbar {
+        width: var(--scrollbar-size);
+        height: var(--scrollbar-size);
+    }
+
+    .enterprise-scrollbar::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+    }
+
+    .enterprise-scrollbar::-webkit-scrollbar-thumb {
+        background-color: var(--scrollbar-thumb);
+        border-radius: 9999px;
+        border: 2px solid var(--scrollbar-track);
+    }
+
+    .enterprise-scrollbar::-webkit-scrollbar-thumb:hover {
+        background-color: var(--scrollbar-thumb-hover);
+    }
+
+    .enterprise-shell {
+        @apply min-h-screen bg-base-100;
+    }
+
+    .enterprise-sidebar {
+        @apply flex h-full flex-col overflow-y-auto overflow-x-hidden border-e bg-base-100;
+        border-color: var(--enterprise-chrome-border);
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    .enterprise-sidebar::-webkit-scrollbar {
+        width: var(--scrollbar-size);
+        height: var(--scrollbar-size);
+    }
+
+    .enterprise-sidebar::-webkit-scrollbar-thumb {
+        background-color: var(--scrollbar-thumb);
+        border-radius: 9999px;
+        border: 2px solid var(--scrollbar-track);
+    }
+
+    .enterprise-sidebar-brand {
+        @apply rounded-xl border border-base-200 bg-base-100;
+    }
+
+    .enterprise-nav-item {
+        @apply flex items-center gap-3 rounded-xl text-sm font-medium transition-colors duration-150;
+    }
+
+    .enterprise-nav-item-active {
+        @apply bg-primary text-primary-content;
+    }
+
+    .enterprise-nav-item-inactive {
+        @apply text-primary hover:bg-primary/10;
+    }
+
+    .enterprise-header {
+        @apply flex h-14 shrink-0 items-center gap-2 overflow-visible border-b bg-base-100;
+        border-color: var(--enterprise-chrome-border);
+    }
+
+    .enterprise-header-btn {
+        @apply btn btn-text btn-square btn-sm text-primary;
+    }
+
+    .enterprise-main-canvas {
+        @apply flex-1 overflow-y-auto bg-base-100 p-4 sm:p-6 lg:p-8;
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    .enterprise-main-canvas::-webkit-scrollbar {
+        width: var(--scrollbar-size);
+        height: var(--scrollbar-size);
+    }
+
+    .enterprise-main-canvas::-webkit-scrollbar-thumb {
+        background-color: var(--scrollbar-thumb);
+        border-radius: 9999px;
+        border: 2px solid var(--scrollbar-track);
+    }
+}
